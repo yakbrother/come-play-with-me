@@ -1,0 +1,651 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Come Play With Me</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Miriam+Libre:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: one long left-aligned page, a wide title, then one block per song.
+     Each song block puts the lyrics beside a notes column, stacking on phones. */
+  :root {
+    --font: "Miriam Libre", "Helvetica Neue", Arial, sans-serif;
+    --bg: #ffe27a;
+    --panel: #fff0b0;
+    --fg: #0b2466;
+    --muted: #3a4f94;
+    --line: #0b246644;
+    --chip-bg: #1d4ed8;
+    --chip-fg: #fff3b8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a1d58;
+      --panel: #11297a;
+      --fg: #ffd93d;
+      --muted: #e6d283;
+      --line: #ffd93d55;
+      --chip-bg: #ffd93d;
+      --chip-fg: #0a1d58;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a1d58;
+    --panel: #11297a;
+    --fg: #ffd93d;
+    --muted: #e6d283;
+    --line: #ffd93d55;
+    --chip-bg: #ffd93d;
+    --chip-fg: #0a1d58;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 18px;
+    line-height: 1.55;
+    padding-block: 40px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px; }
+
+  header { display: flex; flex-direction: column; gap: 20px; }
+  .kicker { font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+  h1 { font-size: clamp(44px, 9vw, 96px); line-height: 0.98; font-weight: 700; margin: 0; text-wrap: balance; }
+  .intro { max-width: 62ch; display: flex; flex-direction: column; gap: 14px; margin: 0; }
+  .intro p { margin: 0; }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
+  .roles li { border: 2px solid var(--fg); border-radius: 999px; padding: 4px 14px; font-weight: 500; font-size: 16px; }
+
+  .song { display: flex; flex-direction: column; gap: 24px; border-top: 3px solid var(--fg); padding-top: 24px; }
+  .song-head { display: flex; flex-direction: column; gap: 12px; }
+  h2 { font-size: clamp(34px, 6vw, 56px); line-height: 1.02; font-weight: 700; margin: 0; text-wrap: balance; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--chip-bg); color: var(--chip-fg); border-radius: 6px; padding: 3px 12px; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .lyrics {
+    font-family: inherit; font-size: 18px; line-height: 1.6; margin: 0;
+    white-space: pre-wrap; overflow-wrap: anywhere; max-width: 62ch;
+  }
+  .notes { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .clip {
+    border: 2px dashed var(--fg); border-radius: 10px; padding: 18px;
+    display: flex; flex-direction: column; gap: 4px; background: var(--panel);
+  }
+  .clip strong { font-size: 20px; }
+  .clip span { color: var(--muted); font-size: 16px; }
+  .clip a { color: var(--fg); font-weight: 600; text-underline-offset: 3px; }
+  .note h3 { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin: 0 0 6px; color: var(--muted); }
+  .note p { margin: 0; }
+  .slot { background: var(--panel); border-left: 6px solid var(--chip-bg); padding: 16px 18px; border-radius: 0 10px 10px 0; }
+  .slot strong { display: block; font-size: 20px; margin-bottom: 4px; }
+  .slot p { margin: 0; }
+
+  footer { border-top: 3px solid var(--fg); padding-top: 20px; max-width: 62ch; }
+  footer p { margin: 0; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; padding-block: 28px 56px; }
+    .wrap { gap: 56px; }
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .notes { order: -1; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">Tim · Feu Mémère · songs in progress</div>
+    <h1>Come play with me</h1>
+    <div class="intro">
+      <p>I sent you this on purpose. These songs are not finished and I don't want to finish them alone. I'd like to sit down with you, play them, and change whatever needs changing, together.</p>
+      <p>Words, chords, structure, the whole thing is open. I play uke, banjo and cigar box guitar. Below is every song so far, with a short clip of how it sounds at the start.</p>
+    </div>
+    <ul class="roles" aria-label="Instruments I'm hoping to hear">
+      <li>Drums</li><li>Bass</li><li>Clarinet</li><li>Piano or accordion</li><li>Pedal steel</li><li>Horns</li><li>Voices</li>
+    </ul>
+  </header>
+
+  <!-- SONG 1 -->
+  <section class="song" id="come-down">
+    <div class="song-head">
+      <h2>Come Down</h2>
+      <div class="chips"><span class="chip">G minor</span><span class="chip">Uke</span><span class="chip">Tempo: to be set</span><span class="chip">Revival tent</span></div>
+    </div>
+    <div class="cols">
+      <pre class="lyrics">I was raised to stand up in the pulpit,
+Raised to hold the book and hold the line.
+I learned to thunder, learned to sweat and weep,
+Then I read it twice and found the room was empty.
+
+My granddaddy prayed on his knees in the snow,
+Said the Lord would keep us warm.
+I looked up past the rafters and the roof
+And I never felt a thing but the cold.
+
+Come down, you drunkards! (Come down!)
+Come down, you doubters! (Come down!)
+Come down, you widows in the cotton and the lye!
+Come down, you strikers and you tramps and you brothers of the cell,
+There’s room enough for all of us beneath this falling hell!
+
+Let the sun stop shining, and we will preach in darkness!
+Let the waves stop their ebb and flow,
+and still our voice shall preach!
+Mes infants, mes infants, there’s no one coming down,
+So we’ll build our cathedral out of lamplight and sound.
+
+Gene Debs stood in the dock and told the judge before they took him:
+“While there is a lower class, I am in it.
+While there is a soul in prison, I am not free.”
+They locked him up in Atlanta, and he ran from his cell,
+And forty thousand strangers shouted Gene! Like they’re ringin’ a bell.
+
+My people back in Québec, when the hammer hit the thumb,
+Cursed in the words of the church: tabarnak, calice, ostie.
+They had nothing left to pray with, so they swore with it instead.
+
+“The most violent element in society is ignorance,” said Emma.
+So we light every lamp in sight, and we sing it through.
+
+Come down! Come down! (Come down!)
+Not to heaven, not to Rome, not to any throne or crown,
+Come down to the ground, where the dead are, where the living are,
+And lay your burden down!
+
+Let the sun stop shining, and we will preach in darkness!
+Let the waves stop their ebb and flow,
+and still our voice shall preach!
+Mes infants, mes infants, we are the ones we waited for,
+And the dark is just a room with the door closed tight.
+
+...and still our voice... shall preach...</pre>
+      <div class="notes">
+        <div class="clip">
+          <strong>20-second clip</strong>
+          <span>Uke, G minor, the "Come down!" hook. Recording coming.</span>
+        </div>
+        <div class="note">
+          <h3>What I hear</h3>
+          <p>A whole chorus answering me, like a revival tent. Stomping, clapping, shouting back "Come down!" You don't have to play anything to be in this one.</p>
+        </div>
+        <div class="note">
+          <h3>Open to change</h3>
+          <p>Everything. The words, the chords, who sings what, how it ends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG 2 -->
+  <section class="song" id="first-stone">
+    <div class="song-head">
+      <h2>First Stone</h2>
+      <div class="chips"><span class="chip">C · D · G</span><span class="chip">Uke</span><span class="chip">Tempo: to be set</span><span class="chip">Long minor bridge</span></div>
+    </div>
+    <div class="cols">
+      <pre class="lyrics">I caught a story in Missouri, in a church with peeling paint,
+Deacon Pruitt preaching sin like he was born to be a saint.
+But I saw him in the parking lot, behind the old church van,
+Tipping back a pocket pint with a shaking, sorry hand.
+
+[Chorus]
+Let him without whiskey cast the first stone
+Let him without vodka break the first bone
+Find yourself if you don't have a flask
+Your lord said to you when you were alone:
+My father said to you; That's your first task.
+
+[Verse 2]
+I caught a story down in Louisiana, at a diner off the bayou road,
+Marguerite said she'd been dry since the night her brother's truck was towed.
+She'll tell you every man's mistake while she's topping off your cup,
+But there's a little bottle in her apron, and she's never given up.
+
+[Chorus]
+Let him without whiskey cast the first stone
+Let him without vodka break the first bone
+Find yourself if you don't have a flask
+Your lord said to you when you were alone:
+My father said to you; That's your first task.
+
+[Verse 3]
+I caught a story out in New Mexico, where the highway meets the sky,
+Sheriff Dale wrote up the drunks for thirty years and never asked them why.
+They found his cruiser by the arroyo, door ajar, the engine cold,
+An empty flask on the dashboard, and a story left untold.
+
+[Instrumental Break]
+[Pedal steel solo, music drops to a single guitar]
+
+[Spoken Word Bridge]
+[Spoken, low, gravelly, no singing]
+Now I ain't gonna stand up here and pretend.
+I preached twelve years with a bottle taped under the lectern.
+Told you all about the wages of sin,
+and I was collecting mine by the pint.
+
+Thing is, I wasn't lying. I believed every word.
+I just figured the Lord and me had an arrangement:
+I'd point at your sin real loud,
+and He'd look the other way at mine.
+
+Well, He didn't. He just waited.
+Waited till a Tuesday, a gas station parking lot,
+a cup of coffee gone cold,
+and a voice that sounded a whole lot like my mother saying,
+Son... that's enough.
+
+So I'm dry now. Most days.
+Some days it's one day at a time, some days it's one hour.
+But I'll tell you what I learned at the bottom of that glass:
+nobody throws stones in a house that's already on fire.
+
+I'm just the fella who caught the stories.
+And I'm still carrying the first stone.
+Ain't had the heart to throw it.
+
+[Final Chorus]
+[Full band, gang vocals, stomps and claps, building]
+Let him without whiskey cast the first stone
+Let him without vodka break the first bone
+Find yourself if you don't have a flask
+Your lord said to you when you were alone:
+My father said to you; That's your first task.</pre>
+      <div class="notes">
+        <div class="clip">
+          <strong>20-second clip</strong>
+          <span>Uke, C D G, the chorus. Recording coming.</span>
+        </div>
+        <div class="note">
+          <h3>What I hear</h3>
+          <p>Easy chords, C, D and G, so anyone can jump in. A long bridge that goes minor and leaves room for instrumentals. A pedal steel solo, then the music drops to one guitar. A low spoken bridge. A full band at the end, gang vocals, stomps and claps, building.</p>
+        </div>
+        <div class="note">
+          <h3>Open to change</h3>
+          <p>Everything, including the spoken part. It doesn't have to make sense to anyone but us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG 3 -->
+  <section class="song" id="yakman">
+    <div class="song-head">
+      <h2>Yakman</h2>
+      <div class="chips"><span class="chip">C · G · F · Am</span><span class="chip">Uke</span><span class="chip">Tempo: to be set</span><span class="chip">Reggae blues</span></div>
+    </div>
+    <div class="cols">
+      <pre class="lyrics">Panda panda on the dance floor
+
+Yakman, Yakman, where you gonna go?
+From a China street to New Mexico
+Ninety-one percent of it is true, you know
+Close enough, so let the riddim roll
+
+Verse 1 (half-chat)
+Stepped off the bus with a uke on my back
+Whole street pointing, shouting "Yak! Yak! Yak!"
+Don't know what I did, don't know what they meant
+But the name stuck harder than the money I spent
+
+
+Verse 2
+Years down the road under high desert sun
+Boss hands me a rope, says "go catch that one"
+Half a ton of attitude, horn and hair
+Looked me in the eye like "I knew you'd be there"
+
+Fast-chat break (double time)
+Wolf on the left side, yak on the right
+Thumb in the wind in the Albuquerque night
+Will pulls over, says "get in, let's ride"
+Chicken foot swinging on the mirror inside
+Lancaster, bayou, Paris, Nyon
+Everywhere I land, the name comes along
+Universe laughing, and I laugh too
+Tell me your name, I'll tell you what it'll do to you
+
+Panda panda on the dance floor
+
+Wondering out what it’s all for
+Miteens made of of socks holding back all the blocks
+Tick tock the time is coming when we all know god
+Found him wondering wandering looking for a panda
+Found one once and her name was Amanda
+God said hey what’s ya doing as a dancer
+How you learn that cause it wasn’t from a handbook.
+Tell me more and I’ll let you off the hook.
+
+
+Yakman, Yakman, where you gonna go?
+From a China street to New Mexico
+Ninety-one percent of it is true, you know
+Close enough, so let the riddim roll</pre>
+      <div class="notes">
+        <div class="clip">
+          <strong>20-second clip</strong>
+          <span>Uke, the "Yakman, Yakman" hook. Recording coming.</span>
+        </div>
+        <div class="slot">
+          <strong>Verse 3 is yours.</strong>
+          <p>Tell me a name someone gave you, where it happened, and how it stuck. Then we sing the hook. Add as many verses as there are people in the room.</p>
+        </div>
+        <div class="note">
+          <h3>What I hear</h3>
+          <p>A reggae blues groove with half-chat verses and a fast double-time break. Skank on the off-beat, a deep bass, a drummer who likes to wait.</p>
+        </div>
+        <div class="note">
+          <h3>What stays</h3>
+          <p>"Panda panda on the dance floor" stays exactly as it is. Everything else is open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG 4 -->
+  <section class="song" id="bobby-joe">
+    <div class="song-head">
+      <h2>Bobby Joe</h2>
+      <div class="chips"><span class="chip">D minor</span><span class="chip">Dm · Gm · A</span><span class="chip">Tempo: to be set</span><span class="chip">Fast and bouncy</span><span class="chip">New Mexico</span></div>
+    </div>
+    <div class="cols">
+      <pre class="lyrics">[Intro]
+Dm
+
+[Verse 1]
+Dm
+When I was born I was outta my luck
+I fell out the back of a Chevy truck
+Gm
+Oh little brown bottles at bottom of the river
+A
+Desert wind made me shiver....
+
+Dm
+Well, I said, Oh no
+Don't you do me like that
+Gm
+Where am I gonna go? I'm stuck in the sand
+A
+They left me in the desert with the skin on my back
+Dm
+And a mouth full of blood and a Phillies hat
+
+[Chorus]
+Dm
+Well I can't go back to New Orleans
+When I got to the city I was weak in the knees
+Gm
+They gave me a tonic in a bottle of gin
+A Dm
+I tried to hold my breath, but I started to breathe
+
+[Verse 2]
+Dm
+Bobby Joe came with the dogs in the morning
+He said, "Boy, it looks like you're dying of thirst"
+Gm
+Well, I said, "Oh no, Bobby,
+A
+I'm Silver City sober
+Dm
+I just need a ride into town for work"
+
+[Chorus again]</pre>
+      <div class="notes">
+        <div class="clip">
+          <strong>Hear it</strong>
+          <span><a href="https://www.instagram.com/p/DTnsnqvjFji/" target="_blank" rel="noopener">Listen on Instagram</a></span>
+        </div>
+        <div class="note">
+          <h3>What I hear</h3>
+          <p>Fast and bouncy, with a New Mexico feel. Horns would be awesome. The chords are only Dm, Gm and A, so it's easy to jump in on.</p>
+        </div>
+        <div class="note">
+          <h3>Open to change</h3>
+          <p>Everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG 5 -->
+  <section class="song" id="nightmares">
+    <div class="song-head">
+      <h2>Nightmares</h2>
+      <div class="chips"><span class="chip">A minor</span><span class="chip">Am · G · C · F</span><span class="chip">Tempo: to be set</span></div>
+    </div>
+    <div class="cols">
+      <pre class="lyrics">[Verse 1]
+Am
+I had a nightmare
+The one where you are sick
+F  C
+Trapped inside your bed, only taking meds
+G  Am
+Not knowing what to think, not knowing what to do
+Am  G
+Not able to drink, had to 'magine wasn't true
+
+[Chorus]
+Am
+But babe, that nightmare doesn't compare to you
+
+[Verse 2]
+I had a dream
+The one with all your friends
+All living all together, hiding from the weather
+Every friend from every town, every friend I ever knew
+Every family member, everyone but you
+
+[Chorus]
+Am
+The babe, that nightmare doesn't compare to you
+
+[Bridge]
+Am  G  C  G  Am
+Baby told you so
+Am  G  C  G  Am
+Baby you brought me low
+Am  G  C  G  C  G  F
+Baby you don't even know
+Am
+Nightmares just aren't the worst
+
+[Outro]
+And babe, any nightmare doesn't compare to you</pre>
+      <div class="notes">
+        <div class="clip">
+          <strong>Hear it</strong>
+          <span><a href="https://www.instagram.com/p/DSxh4lrjKRS/" target="_blank" rel="noopener">Listen on Instagram</a></span>
+        </div>
+        <div class="note">
+          <h3>What I hear</h3>
+          <p>Four easy chords, Am, G, C and F, with a bridge that walks around them. Room for a piano, an accordion or a clarinet to carry the melody.</p>
+        </div>
+        <div class="note">
+          <h3>Open to change</h3>
+          <p>Everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG 6 -->
+  <section class="song" id="pots-and-pans">
+    <div class="song-head">
+      <h2>Pots &amp; Pans</h2>
+      <div class="chips"><span class="chip">A · D · E</span><span class="chip">Tempo: to be set</span></div>
+    </div>
+    <div class="cols">
+      <pre class="lyrics">[Intro]
+A D E
+
+[Verse 1]
+A
+It's been hell around these parts
+D
+All this rain and no more sunshine
+A E
+Pots and pans around my kitchen, all for leaks and none for cooking
+A
+Somewhere that's nice and sunny
+D
+Maybe back along the coast
+A E
+Somewhere they are cooking homemade meals along the fire
+
+[Pre-Chorus]
+D
+Someone's uncle's playing banjo
+A
+Someone's daughter's playing piano
+E
+And they dancing last all night
+A
+No one ever wants, everyone wants to go
+
+[Chorus]
+A
+Oh, wait a week at most
+D
+Oh, wait, we'll keep it close
+A
+There's no wood left for the fire
+E
+Nothing hanging on the wall
+D
+But we're underneath this blanket
+A
+And I don't mind that, don't mind that at all</pre>
+      <div class="notes">
+        <div class="clip">
+          <strong>Hear it</strong>
+          <span><a href="https://www.instagram.com/p/DUUNPvDDCac/" target="_blank" rel="noopener">Listen on Instagram</a></span>
+        </div>
+        <div class="note">
+          <h3>What I hear</h3>
+          <p>A slow, warm song about waiting out the rain. The whole song stays on A, D and E. Someone's uncle plays banjo and someone's daughter plays piano in the song, so a banjo and a piano fit right in.</p>
+        </div>
+        <div class="note">
+          <h3>Open to change</h3>
+          <p>Everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG 7 -->
+  <section class="song" id="well-being">
+    <div class="song-head">
+      <h2>Well-Being</h2>
+      <div class="chips"><span class="chip">C minor</span><span class="chip">Cm · Ab · B</span><span class="chip">Tempo: to be set</span><span class="chip">Solos</span></div>
+    </div>
+    <div class="cols">
+      <pre class="lyrics">Cm
+So some time ago
+I heard a tiny bell
+It sounded real real close
+I couldn’t really tell
+
+Left my house, ma
+All by myself, ma
+Jumped the the fence, ma
+lord, what the hell
+
+Down the alley, got to see
+An old forgotten well
+Never seen before
+Why now, I couldn’t tell
+
+Cm
+But I only heard the music
+Ab
+That sad somber music
+B
+I only heard the music
+Cm
+Play it for me
+
+(Solo)
+
+I said, hey!
+watcha doing in that well
+What’s your name - where’re you from
+And why’d you ring that bell
+
+I said hey, whatcha doing
+Down there in that well
+Why won’t you answer me
+And why’d you ring that bell
+
+But I only heard the music
+That sad somber music
+I only heard the music
+Play it for me
+
+(Solo)
+
+But nothing ever happened.
+Even Twenty years more
+I wondered and I hoped
+Was he there or something more
+
+Was it one I never met,
+Was it one I always knew
+But I’d never ever get
+Anything but blues
+
+And I only heard the music
+That sad somber music
+I only heard the music
+Play it for me
+
+(Solo)
+
+Twenty more years more
+Did the bell still ring?
+Sure it did man, Sure it did
+Like a ring-a-ling-ding-ding
+
+This time I didn’t ask
+What the hell is in that well
+I laid down in the grass
+Watched the clouds and heard that bell
+
+And I still just heard the music
+That sad somber music
+I only heard the music
+Play it for me
+
+(More solos?)
+
+Now I stay for the music
+That sad somber music
+I only hear the music
+Play it for me</pre>
+      <div class="notes">
+        <div class="clip">
+          <strong>Hear it</strong>
+          <span><a href="https://www.instagram.com/p/DTVZXpkjPsu/" target="_blank" rel="noopener">Listen on Instagram</a></span>
+        </div>
+        <div class="note">
+          <h3>What I hear</h3>
+          <p>A song with a lot of room for solos: four are marked, and a fifth might be added. Clarinet, accordion, piano, horns or anything else can take them, and everyone can come in on "Play it for me."</p>
+        </div>
+        <div class="note">
+          <h3>Open to change</h3>
+          <p>Everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>More songs are on the way. Pick the one you want to try first and tell me what you'd change.</p>
+  </footer>
+</div>
+</html>
